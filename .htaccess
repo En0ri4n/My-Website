@@ -1,0 +1,14 @@
+# Active rewrite engine
+RewriteEngine On
+# Redirect if the request is not for index.html
+RewriteCond %{REQUEST_URI} !^/index\.html$
+# Redirect if the request is not for assets directory
+RewriteCond %{REQUEST_URI} !^/assets/
+# Redirect if the request is not for /
+RewriteCond %{REQUEST_URI} !^/$
+# Redirect if the request is not for main.php
+RewriteCond %{REQUEST_URI} !^/main\.php$
+# Redirect if the request is for data.zip file
+RewriteCond %{REQUEST_URI} !^/data\.zip$
+# Redirect to main.php
+RewriteRule ^(.*)$ /main.php [L]
