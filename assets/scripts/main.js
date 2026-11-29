@@ -35,11 +35,9 @@ function getDifferentRandomColorIndex() {
 }
 
 function initColors(primaryColor, secondaryColor) {
-    setCardsColor(primaryColor, secondaryColor);
+    setThemeColors(primaryColor, secondaryColor);
 
     createScrollbarStyle(primaryColor);
-
-    setSocialMediaColor(primaryColor, secondaryColor);
 }
 
 function getLineColor() {
@@ -69,28 +67,19 @@ function adjustBrightness(color, percent) {
     };
 }
 
-function setCardsColor(primaryColor, secondaryColor) {
-    primaryColor = adjustBrightness(primaryColor, -20);
-    getCards().forEach(c => c.style.backgroundColor = `rgba(${primaryColor.r}, ${primaryColor.g}, ${primaryColor.b}, 0.9)`);
-}
+function setThemeColors(primaryColor, secondaryColor) {
+    const root = document.documentElement.style;
+    root.setProperty('--a', `${primaryColor.r}, ${primaryColor.g}, ${primaryColor.b}`);
+    root.setProperty('--b', `${secondaryColor.r}, ${secondaryColor.g}, ${secondaryColor.b}`);
 
-function setSocialMediaColor(primaryColor, secondaryColor) {
-    primaryColor = adjustBrightness(primaryColor, 20);
-    secondaryColor = adjustBrightness(secondaryColor, 20);
-
-    if (document.getElementById('social-media-color')) {
-        document.getElementById('social-media-color').remove();
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+        const dark = adjustBrightness(primaryColor, -80);
+        themeMeta.setAttribute('content', `rgb(${dark.r}, ${dark.g}, ${dark.b})`);
     }
-
-    const styleElement = document.createElement('style');
-    styleElement.id = 'social-media-color';
-    styleElement.innerHTML = `.social-media a::after { background: linear-gradient(-45deg, rgba(${primaryColor.r}, ${primaryColor.g}, ${primaryColor.b}, 1), rgba(${secondaryColor.r}, ${secondaryColor.g}, ${secondaryColor.b}, 1)); }`;
-    document.head.appendChild(styleElement);
 }
 
 function createScrollbarStyle(color) {
-    const darkColor = adjustBrightness(color, -50);
-
     if (document.getElementById('scrollbar-style')) {
         document.getElementById('scrollbar-style').remove();
     }
@@ -99,18 +88,20 @@ function createScrollbarStyle(color) {
     style.id = 'scrollbar-style';
     style.innerHTML = `
         ::-webkit-scrollbar {
-            width: 8px;
+            width: 10px;
         }
         ::-webkit-scrollbar-track {
-            background: rgba(${darkColor.r}, ${darkColor.g}, ${darkColor.b}, 0.8);
-            border-radius: 8px;
+            background: transparent;
         }
         ::-webkit-scrollbar-thumb {
-            background: #A6A6A6;
-            border-radius: 8px;
+            background: rgba(${color.r}, ${color.g}, ${color.b}, 0.7);
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #CDCDCD;
+            background: rgba(255, 255, 255, 0.6);
+            background-clip: padding-box;
         }
     `;
     document.head.appendChild(style);
